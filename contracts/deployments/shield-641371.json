@@ -1,0 +1,8 @@
+{
+  "network": "galdrion-testnet",
+  "chainId": 641371,
+  "shieldFactory": "0x6F87E53eb053db4174E6f5fd59E4D848e8f406d9",
+  "sampleVault": "0xBd38B47238692Fcf737DF1C2B778b3CbE8E4E445",
+  "deployedAt": "2026-12-05T11:43:13.722Z",
+  "factoryTxHash": "0xd02e3366d99a4fdf4ef8893547188ad6d8211f6636530b8e1781ccbff6e35e1d"
+}

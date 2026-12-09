@@ -1,0 +1,20 @@
+{
+  "network": "galdrion-testnet",
+  "chainId": 641371,
+  "governance": "0xFBeA7ca98e5707E9C8c13cCDbe8865CCE300e090",
+  "staking": "0x732c2811d544972d0c9c9e8b1fdb2689a05c8ca4",
+  "vaultFactory": "0x4db535865e2936a4b6254bc744d23f10c20064eb",
+  "minValidatorStake": "10.0",
+  "minDelegation": "1.0",
+  "validators": [
+    {
+      "operator": "0xc5849714d26c68c084a389eec1a415e018ce9d35",
+      "moniker": "Validator Proposer #0",
+      "commissionBps": 500,
+      "selfStake": "5000.0"
+    }
+  ],
+  "deployedAt": "2026-11-28T05:12:28.151Z",
+  "governanceTxHash": "0x1eee8543fd0e13cf4ec133cd97d08001615128375591f8d9e603808fe0ed3c3a",
+  "governanceUpdatedAt": "2026-12-05T11:43:13.720Z"
+}
