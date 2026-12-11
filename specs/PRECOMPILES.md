@@ -62,12 +62,15 @@ Always 32 bytes (big-endian `uint256`): `1` for valid, `0` for invalid or malfor
 
 ### Gas Formula
 
+Protocol v2 activates at Testnet block `#600` and Mainnet block `#1` (see [specs/PROTOCOL_V2.md](PROTOCOL_V2.md)):
+
 ```text
 words = ceil(input.len / 32)
-gas   = 80_000 + 6 * words
+gas (Protocol v2, active) = 120_000 + 6 * words
+gas (pre-v2 historical)   =  80_000 + 6 * words
 ```
 
-For a 32-byte message digest (`input.len = 7,920`, `words = 248`), verification costs `81,488` gas.
+For a 32-byte message digest (`input.len = 7,920`, `words = 248`), Protocol v2 verification costs `121,488` gas (`81,488` gas on pre-v2 blocks `#0..#599` on Testnet). The base cost reflects measured CPU verification time (1,989 us for `0x0101` vs 542 us for `0x0100`, a 3.67x ratio).
 
 ## 3. Native EIP-2718 Type `0x7A` Transaction Envelope
 
