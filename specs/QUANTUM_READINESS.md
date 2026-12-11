@@ -1,6 +1,6 @@
 # Galdrion Quantum Readiness Specification
 
-Last updated: December 9, 2026.
+Last updated: December 12, 2026.
 
 This document records Galdrion's current cryptographic state across transaction signing, validator consensus seals, public key exposure, key rotation, and third-party audit status. Every parameter below matches the running node implementation and deployed Solidity contracts on public Testnet (`641371`).
 
@@ -53,7 +53,8 @@ Key rotation support depends on the account type:
 
 Current usability is classified as `Experimental only`:
 
-- Precompiles `0x0100` (`ML-DSA-65`, base gas `30,000 + 6/word`) and `0x0101` (`SLH-DSA-SHA2-128s`, base gas `80,000 + 6/word`) are live on public Testnet `641371` and verifiable via `node verify/verify-live-pq.mjs`.
+- Precompiles `0x0100` (`ML-DSA-65`, base gas `30,000 + 6/word`) and `0x0101` (`SLH-DSA-128s`, Protocol v2 base gas `120,000 + 6/word` from Testnet block `#600` / Mainnet `#1`; legacy pre-v2 `#0..#599` was `80,000 + 6/word`) are live on public Testnet `641371` and verifiable via `node verify/verify-live-pq.mjs`.
+- Public Testnet `641371` runs a 4-validator `ML-DSA-65` BFT quorum (`3/4` threshold, `f = 1` fault tolerance) with Protocol v2 (`GALDRION-HEADER-v2` + cryptographic `receiptsRoot`) active since block `#600`.
 - Native Type `0x7A` ML-DSA-65 transactions are confirmed on Testnet (for example, Block `#209`, tx `0x61672e7ecd10129a34ffb8ab5402fe271fda49226fdc7c20d166974d0402bf3c`).
 - `QuantumVaultFactory` (`0x4db535865e2936a4b6254bc744d23f10c20064eb`) and `GaldrionShieldFactory` (`0x6F87E53eb053db4174E6f5fd59E4D848e8f406d9`) are deployed on Testnet `641371`.
 - Independent external security audits are not yet finished. Until public audit reports are published and open multi-validator mainnet is live, users should treat all contracts and wallets as experimental.
@@ -75,6 +76,8 @@ Current usability is classified as `Experimental only`:
 ## Primary Sources
 
 - Precompile & Type `0x7A` wire specification: `specs/PRECOMPILES.md`
+- Protocol v2 & core hardening specification: `specs/PROTOCOL_V2.md`
+- Dynamic validator governance specification: `specs/DYNAMIC_VALIDATORS.md`
 - Dual-PQ smart vault contract: `contracts/QuantumVault.sol`
 - Hash-based WOTS+ vault with `rotateRoot`: `contracts/GaldrionShieldVault.sol`
 - Testnet `641371` deployed factory addresses: `contracts/deployments/641371.json` and `contracts/deployments/shield-641371.json`
