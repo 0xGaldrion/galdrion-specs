@@ -79,7 +79,29 @@ async function main() {
   assert.equal(slhTamperedOut.toLowerCase(), WORD_FALSE, 'Precompile 0x0101 must reject tampered SLH-DSA-SHA2-128s signature');
   console.log(`[PASS] Precompile 0x0101 (SLH-DSA-SHA2-128s): valid -> 1, 1-bit tamper -> 0`);
 
-  // 4. Testnet on-chain PQ transaction + deployed PQ vault factories
+  // 4. Dynamic Validator Governance (0x0102) + live BFT quorum seal check
+  const valInfo = await rpc('galdrion_validators');
+  assert.equal(
+    valInfo.validatorManager.toLowerCase(),
+    '0x0000000000000000000000000000000000000102',
+    'Unexpected validatorManager system address'
+  );
+  assert.equal(valInfo.maxValidators, 64, 'Expected maxValidators = 64');
+  assert.ok(valInfo.activeCount >= 1, 'Expected at least 1 active validator');
+  const expectedQuorum = Math.floor((valInfo.activeCount * 2) / 3) + 1;
+  assert.equal(valInfo.quorumThreshold, expectedQuorum, 'Quorum threshold must equal floor(2N/3)+1');
+  console.log(
+    `[PASS] galdrion_validators: active=${valInfo.activeCount}, quorum=${valInfo.quorumThreshold}, manager=0x0102, history=${valInfo.history.length}`
+  );
+
+  const latestSeal = await rpc('galdrion_getBlockSeal', ['latest']);
+  assert.equal(latestSeal.valid, true, 'Latest block ML-DSA-65 seal must verify');
+  assert.equal(latestSeal.quorumFinalized, true, 'Latest block must reach BFT quorum finality');
+  console.log(
+    `[PASS] galdrion_getBlockSeal(latest): valid=${latestSeal.valid}, attestations=${latestSeal.validAttestations}/${latestSeal.quorumThreshold}, finalized=${latestSeal.quorumFinalized}`
+  );
+
+  // 5. Testnet on-chain PQ transaction + deployed PQ vault factories
   if (chainId === 641371) {
     const sampleBlock = await rpc('eth_getBlockByNumber', ['0xd1', false]);
     assert.ok(sampleBlock && sampleBlock.galdrionPqTxCount >= 1, 'Block #209 must record native PQ tx');
