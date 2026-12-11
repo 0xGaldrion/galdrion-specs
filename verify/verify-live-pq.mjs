@@ -88,10 +88,27 @@ async function main() {
   );
   assert.equal(valInfo.maxValidators, 64, 'Expected maxValidators = 64');
   assert.ok(valInfo.activeCount >= 1, 'Expected at least 1 active validator');
+  assert.ok(Array.isArray(valInfo.equivocations), 'galdrion_validators must expose equivocations array');
   const expectedQuorum = Math.floor((valInfo.activeCount * 2) / 3) + 1;
   assert.equal(valInfo.quorumThreshold, expectedQuorum, 'Quorum threshold must equal floor(2N/3)+1');
   console.log(
-    `[PASS] galdrion_validators: active=${valInfo.activeCount}, quorum=${valInfo.quorumThreshold}, manager=0x0102, history=${valInfo.history.length}`
+    `[PASS] galdrion_validators: active=${valInfo.activeCount}, quorum=${valInfo.quorumThreshold}, manager=0x0102, history=${valInfo.history.length}, equivocations=${valInfo.equivocations.length}`
+  );
+
+  // 4b. Protocol v2 parameters & cryptographic receiptsRoot check
+  const nodeInfo = await rpc('galdrion_info');
+  assert.equal(nodeInfo.maxTxGasLimit, 30_000_000, 'Protocol v2 maxTxGasLimit must be 30,000,000');
+  const expectedV2Block = chainId === 641371 ? 600 : 1;
+  assert.equal(nodeInfo.v2ActivationBlock, expectedV2Block, `Expected v2ActivationBlock = ${expectedV2Block}`);
+  if (blockNum >= expectedV2Block) {
+    assert.equal(nodeInfo.protocolVersion, 2, 'Expected protocolVersion = 2 at or above v2ActivationBlock');
+    assert.ok(
+      latestBlock.receiptsRoot && latestBlock.receiptsRoot !== WORD_FALSE,
+      'Protocol v2 blocks must commit a non-zero cryptographic receiptsRoot'
+    );
+  }
+  console.log(
+    `[PASS] galdrion_info: protocolVersion=${nodeInfo.protocolVersion}, v2ActivationBlock=#${nodeInfo.v2ActivationBlock}, maxTxGasLimit=${nodeInfo.maxTxGasLimit}`
   );
 
   const latestSeal = await rpc('galdrion_getBlockSeal', ['latest']);
