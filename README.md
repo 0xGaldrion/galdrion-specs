@@ -21,10 +21,11 @@ Full breakdown: [specs/QUANTUM_READINESS.md](specs/QUANTUM_READINESS.md).
 ## Repository Contents
 
 - `specs/QUANTUM_READINESS.md`: cryptographic posture across transaction signing, validator seals, key exposure, key rotation, and audit status.
-- `specs/PRECOMPILES.md`: binary input layouts, gas formulas, domain separation strings, and EIP-2718 Type `0x7A` wire format for `0x0100` and `0x0101`.
+- `specs/PRECOMPILES.md`: binary input layouts, Protocol v2 gas formulas, domain separation strings, and EIP-2718 Type `0x7A` wire format for `0x0100` and `0x0101`.
+- `specs/PROTOCOL_V2.md`: Protocol v2 activation heights (`#600` Testnet, `#1` Mainnet), `GALDRION-HEADER-v2` and `receiptsRoot` encoding, calibrated `0x0101` gas (`120,000 + 6/word`), EIP-7825 transaction gas cap (`30M`), mempool/block bounds, BFT equivocation proofs, and disk-backed storage.
 - `specs/DYNAMIC_VALIDATORS.md`: on-chain `ML-DSA-65` dynamic validator governance at `0x0102`, Proof-of-Possession binding, BFT quorum rules, and `galdrion_validators` RPC schema.
 - `contracts/`: Solidity sources for `QuantumVault.sol`, `GaldrionShieldVault.sol`, `GaldrionSwapDEX.sol`, `WrappedGALD.sol`, and `GaldrionERC20.sol`, plus Testnet `641371` deployment addresses.
-- `verify/verify-live-pq.mjs`: zero-dependency Node.js script (Node 18+) that runs live positive and 1-bit tamper tests against precompiles `0x0100` and `0x0101`, checks `galdrionSealScheme`, validates `galdrion_validators` dynamic BFT governance state, and confirms deployed vault bytecode.
+- `verify/verify-live-pq.mjs`: zero-dependency Node.js script (Node 18+) that runs live positive and 1-bit tamper tests against precompiles `0x0100` and `0x0101`, checks `galdrionSealScheme`, verifies Protocol v2 (`receiptsRoot`, `protocolVersion`, `maxTxGasLimit`), validates `galdrion_validators` dynamic BFT governance state, and confirms deployed vault bytecode.
 - `assets/rsz_galdrion.jpg`: canonical 400x400 chain icon.
 
 ## Live Verification
